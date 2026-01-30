@@ -1,0 +1,3220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Belajar Online Desa 2026 - Versi Game Anak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #6c8aff;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #4cc9f0;
+            --accent-pink: #ff6b9d;
+            --accent-green: #4ade80;
+            --accent-yellow: #ffd166;
+            --accent-orange: #ff9e6d;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --card-shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 20px;
+            --border-radius-sm: 15px;
+            --border-radius-circle: 50%;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f7ff 0%, #f0e8ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="3" fill="%234361ee" opacity="0.2"/><circle cx="80" cy="60" r="4" fill="%237209b7" opacity="0.2"/><circle cx="50" cy="30" r="2" fill="%234cc9f0" opacity="0.2"/><circle cx="10" cy="80" r="5" fill="%23ff6b9d" opacity="0.2"/></svg>');
+            z-index: -1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 5px solid white;
+            animation: bounce 2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .nav-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-pink));
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .nav-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-card:hover i {
+            transform: rotate(15deg) scale(1.2);
+        }
+
+        .nav-card h3 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .nav-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .nav-card.exit {
+            background: linear-gradient(135deg, var(--danger) 0%, #ff6b9d 100%);
+            color: white;
+        }
+
+        .nav-card.exit i,
+        .nav-card.exit h3,
+        .nav-card.exit p {
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            border: 3px solid white;
+            animation: fadeIn 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent) 0%, transparent 70%);
+            border-radius: 0 0 0 100%;
+            opacity: 0.1;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px dotted var(--primary-light);
+            position: relative;
+        }
+
+        .section-header i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-right: 20px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header h2 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2.2rem;
+            color: var(--dark);
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.05);
+        }
+
+        /* Welcome Section */
+        .welcome-content {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .welcome-icon {
+            font-size: 6rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+            display: inline-block;
+        }
+
+        .welcome-content h3 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.05);
+        }
+
+        .welcome-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            padding: 25px;
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stat-card .number {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* Game Section */
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-pink), var(--accent-yellow));
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .game-card i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .game-card:hover i {
+            transform: rotate(20deg) scale(1.2);
+        }
+
+        .game-card h4 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .game-card p {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed var(--gray-light);
+        }
+
+        .game-difficulty {
+            display: flex;
+            gap: 5px;
+        }
+
+        .difficulty-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray-light);
+        }
+
+        .difficulty-dot.active {
+            background: var(--success);
+        }
+
+        .game-players {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .game-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-pink);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Game Screens */
+        .game-screen {
+            display: none;
+            background: linear-gradient(135deg, #e0f7ff 0%, #f0e8ff 100%);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-out;
+            border: 3px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-screen.active {
+            display: block;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px dotted var(--primary-light);
+        }
+
+        .game-header h3 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .game-score {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-light);
+        }
+
+        .game-timer {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--danger);
+            border: 2px solid var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        .game-content {
+            background: white;
+            border-radius: var(--border-radius-sm);
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .game-btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .game-btn.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        .game-btn.primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        .game-btn.secondary {
+            background: linear-gradient(135deg, var(--accent-pink) 0%, #ff8ab4 100%);
+            color: white;
+        }
+
+        .game-btn.secondary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(255, 107, 157, 0.3);
+        }
+
+        .game-btn.warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #ffb347 100%);
+            color: white;
+        }
+
+        .game-btn.warning:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Math Race Game */
+        .math-race-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        .race-track {
+            background: linear-gradient(to bottom, #4ade80, #22c55e);
+            border-radius: var(--border-radius-sm);
+            padding: 20px;
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .race-car {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 80px;
+            height: 50px;
+            background: var(--danger);
+            border-radius: 10px 10px 0 0;
+            transition: left 0.5s ease;
+        }
+
+        .race-car::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .race-car::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 20px;
+            height: 20px;
+            background: #333;
+            border-radius: 50%;
+        }
+
+        .race-finish {
+            position: absolute;
+            right: 20px;
+            top: 0;
+            bottom: 0;
+            width: 10px;
+            background: repeating-linear-gradient(
+                45deg,
+                white,
+                white 10px,
+                black 10px,
+                black 20px
+            );
+        }
+
+        .math-problem {
+            background: white;
+            border-radius: var(--border-radius-sm);
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .math-problem h4 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .problem-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .answer-option {
+            padding: 15px;
+            border: 3px solid var(--gray-light);
+            border-radius: var(--border-radius-sm);
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .answer-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            background: #f0f4ff;
+        }
+
+        .answer-option.correct {
+            border-color: var(--success);
+            background: #dcfce7;
+            color: var(--success);
+        }
+
+        .answer-option.wrong {
+            border-color: var(--danger);
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        /* Memory Game */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            position: relative;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: white;
+            color: var(--dark);
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, var(--success) 0%, #22c55e 100%);
+            transform: scale(0.95);
+            cursor: default;
+        }
+
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .memory-card-front {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        .memory-card-back {
+            background: white;
+            transform: rotateY(180deg);
+            border: 3px solid var(--primary);
+        }
+
+        /* Word Puzzle Game */
+        .puzzle-container {
+            background: white;
+            border-radius: var(--border-radius-sm);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .word-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            letter-spacing: 10px;
+        }
+
+        .letter-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-tile {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .letter-tile:hover {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .letter-tile.used {
+            background: var(--gray-light);
+            color: var(--gray);
+            cursor: default;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .answer-slots {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .answer-slot {
+            width: 60px;
+            height: 60px;
+            border: 3px dashed var(--primary-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .answer-slot.filled {
+            border: 3px solid var(--primary);
+            background: #f0f4ff;
+        }
+
+        /* Animal Matching Game */
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .animal-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .animal-card {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: var(--border-radius-sm);
+            border: 3px solid var(--primary-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .animal-card.selected {
+            border-color: var(--accent-pink);
+            background: #fff0f5;
+            transform: scale(1.05);
+        }
+
+        .animal-card.matched {
+            border-color: var(--success);
+            background: #f0fff4;
+            cursor: default;
+        }
+
+        .animal-card i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .animal-card.matched i {
+            color: var(--success);
+        }
+
+        .animal-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        /* Material Section untuk Anak */
+        .material-kids-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .material-kid-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .material-kid-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange));
+        }
+
+        .material-kid-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-yellow);
+        }
+
+        .material-kid-card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-orange);
+        }
+
+        .material-kid-card h4 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .material-kid-card p {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .kid-content {
+            background: linear-gradient(135deg, #fff9db 0%, #ffe7cc 100%);
+            border-radius: var(--border-radius-sm);
+            padding: 30px;
+            margin-top: 20px;
+            border-left: 8px solid var(--accent-yellow);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .kid-content h3 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .kid-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .kid-example {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 3px solid var(--accent-yellow);
+            position: relative;
+        }
+
+        .kid-example::before {
+            content: 'Contoh';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--accent-yellow);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .kid-activity {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 3px solid var(--accent);
+            position: relative;
+        }
+
+        .kid-activity::before {
+            content: 'Ayo Coba!';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Character Avatar */
+        .character-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .character {
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .character:hover {
+            transform: translateY(-10px) scale(1.1);
+        }
+
+        .character-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .character-avatar i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .character-name {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+
+        /* Achievement Badges */
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .badge:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .badge i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .badge.earned {
+            background: linear-gradient(135deg, var(--accent-yellow) 0%, var(--accent-orange) 100%);
+            box-shadow: 0 10px 20px rgba(255, 209, 102, 0.3);
+        }
+
+        .badge.locked {
+            background: linear-gradient(135deg, var(--gray-light) 0%, var(--gray) 100%);
+            opacity: 0.5;
+        }
+
+        .badge-name {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 3px dotted var(--primary-light);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 40px;
+            background: white;
+            border-radius: 0 0 50px 50px;
+            border: 3px solid var(--primary-light);
+            border-top: none;
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-container {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .content-section {
+                padding: 25px 20px;
+            }
+            
+            .games-container,
+            .material-kids-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .math-race-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            z-index: 100;
+            transition: var(--transition);
+            border: 3px solid var(--primary);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+        }
+
+        .theme-toggle i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Progress indicator */
+        .progress-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            font-size: 0.9rem;
+            color: var(--gray);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 3px solid var(--primary);
+            min-width: 200px;
+        }
+
+        .progress-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0%, var(--gray-light) 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .progress-circle::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .progress-circle span {
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .progress-text {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .progress-text div:first-child {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.1;
+            animation: floatAround 20s infinite linear;
+        }
+
+        .floating-element.shape1 {
+            top: 10%;
+            left: 5%;
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+
+        .floating-element.shape2 {
+            top: 60%;
+            right: 10%;
+            width: 150px;
+            height: 150px;
+            background: var(--accent-pink);
+            border-radius: 50% 20% 80% 40% / 60% 30% 70% 40%;
+        }
+
+        .floating-element.shape3 {
+            bottom: 20%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: var(--accent-yellow);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(90deg); }
+            50% { transform: translate(50px, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Reward Popup */
+        .reward-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 5px solid var(--accent-yellow);
+        }
+
+        .reward-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .reward-popup i {
+            font-size: 5rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .reward-popup h3 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .reward-popup p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .reward-popup .game-btn {
+            margin: 0 auto;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating elements -->
+    <div class="floating-element shape1"></div>
+    <div class="floating-element shape2"></div>
+    <div class="floating-element shape3"></div>
+
+    <!-- Reward Popup -->
+    <div class="reward-popup" id="rewardPopup">
+        <i class="fas fa-trophy"></i>
+        <h3>Selamat!</h3>
+        <p id="rewardMessage">Kamu mendapatkan bintang emas!</p>
+        <button class="game-btn primary" id="closeReward">
+            <i class="fas fa-check"></i> Lanjutkan
+        </button>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> Aplikasi Belajar Anak Desa</h1>
+                <p>Belajar jadi seru dengan games, cerita, dan petualangan seru!</p>
+                <div class="year-badge">Edisi 2026 - Dunia Belajar Seru</div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <div class="nav-container">
+            <div class="nav-card" data-section="welcome">
+                <i class="fas fa-home"></i>
+                <h3>Beranda</h3>
+                <p>Tempat mulai petualangan belajar</p>
+            </div>
+            
+            <div class="nav-card" data-section="material">
+                <i class="fas fa-book-open"></i>
+                <h3>Materi Seru</h3>
+                <p>Matematika, Bahasa, IPA dengan cerita</p>
+            </div>
+            
+            <div class="nav-card" data-section="games">
+                <i class="fas fa-gamepad"></i>
+                <h3>Game Edukasi</h3>
+                <p>8 permainan seru untuk belajar</p>
+            </div>
+            
+            <div class="nav-card" data-section="stories">
+                <i class="fas fa-book"></i>
+                <h3>Cerita Anak</h3>
+                <p>Dongeng dan cerita pendidikan</p>
+            </div>
+            
+            <div class="nav-card" data-section="characters">
+                <i class="fas fa-users"></i>
+                <h3>Teman Belajar</h3>
+                <p>Karakter lucu temani belajar</p>
+            </div>
+            
+            <div class="nav-card" data-section="achievements">
+                <i class="fas fa-trophy"></i>
+                <h3>Piala & Bintang</h3>
+                <p>Kumpulkan hadiah dan piala</p>
+            </div>
+            
+            <div class="nav-card exit" data-section="exit">
+                <i class="fas fa-sign-out-alt"></i>
+                <h3>Selesai</h3>
+                <p>Simpan progress dan keluar</p>
+            </div>
+        </div>
+
+        <!-- Welcome Section -->
+        <div id="welcome" class="content-section active">
+            <div class="section-header">
+                <i class="fas fa-home"></i>
+                <h2>Selamat Datang di Dunia Belajar Seru!</h2>
+            </div>
+            
+            <div class="welcome-content">
+                <div class="welcome-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Halo, Petualang Cilik!</h3>
+                <p>Siap untuk petualangan belajar yang menyenangkan? Di sini kamu bisa belajar matematika, bahasa, sains, sambil bermain game seru dan mendengarkan cerita menarik!</p>
+                
+                <div class="character-container">
+                    <div class="character" id="character1">
+                        <div class="character-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="character-name">Robo Pintar</div>
+                    </div>
+                    <div class="character" id="character2">
+                        <div class="character-avatar">
+                            <i class="fas fa-cat"></i>
+                        </div>
+                        <div class="character-name">Kucing Cerdas</div>
+                    </div>
+                    <div class="character" id="character3">
+                        <div class="character-avatar">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <div class="character-name">Naga Bijak</div>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-gamepad"></i>
+                        <div class="number">8</div>
+                        <div class="label">Game Seru</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <div class="number">50+</div>
+                        <div class="label">Cerita Anak</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <div class="number">25</div>
+                        <div class="label">Bintang Emas</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-user-friends"></i>
+                        <div class="number">5000+</div>
+                        <div class="label">Teman Belajar</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 25px; background: linear-gradient(135deg, #e0f7ff 0%, #bbf0ff 100%); border-radius: var(--border-radius-sm); border: 3px solid var(--accent);">
+                    <h4 style="font-family: 'Comic Neue', cursive; margin-bottom: 15px; color: var(--dark);">Tips Petualangan Belajar:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; text-align: left;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; background: var(--accent-yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); font-weight: bold;">1</div>
+                            <span>Mulai dengan game favoritmu</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; background: var(--accent-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">2</div>
+                            <span>Kumpulkan bintang emas</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; background: var(--accent-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">3</div>
+                            <span>Baca cerita sebelum tidur</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">4</div>
+                            <span>Pilih teman belajar favorit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Material Section untuk Anak -->
+        <div id="material" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Materi Belajar Seru</h2>
+            </div>
+            
+            <p style="margin-bottom: 25px; color: var(--gray); text-align: center; font-size: 1.2rem;">Pilih materi favoritmu dan mulai belajar dengan cara yang menyenangkan!</p>
+            
+            <div class="material-kids-container">
+                <div class="material-kid-card" data-material="math-kids">
+                    <i class="fas fa-calculator"></i>
+                    <h4>Matematika Petualangan</h4>
+                    <p>Belajar berhitung dengan cerita seru tentang petualangan di hutan angka</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 1,234 sedang belajar
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="material-kid-card" data-material="language-kids">
+                    <i class="fas fa-font"></i>
+                    <h4>Bahasa Kisah Ajaib</h4>
+                    <p>Belajar membaca dan menulis melalui kisah kerajaan kata-kata ajaib</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 987 sedang belajar
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="material-kid-card" data-material="science-kids">
+                    <i class="fas fa-leaf"></i>
+                    <h4>IPA Dunia Hewan</h4>
+                    <p>Mengenal hewan, tumbuhan, dan alam melalui ekspedisi ilmiah seru</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 1,567 sedang belajar
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="material-kid-card" data-material="art-kids">
+                    <i class="fas fa-palette"></i>
+                    <h4>Seni & Kreativitas</h4>
+                    <p>Menggambar, mewarnai, dan berkreasi dengan warna-warna pelangi</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 2,345 sedang belajar
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="kidMaterialContent" class="kid-content">
+                <h3>Pilih Materi untuk Memulai Petualangan</h3>
+                <p>Klik salah satu kartu materi di atas untuk membuka petualangan belajar yang seru!</p>
+            </div>
+        </div>
+
+        <!-- Games Section -->
+        <div id="games" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-gamepad"></i>
+                <h2>Game Edukasi Seru</h2>
+            </div>
+            
+            <p style="margin-bottom: 25px; color: var(--gray); text-align: center; font-size: 1.2rem;">Pilih game favoritmu dan kumpulkan bintang sebanyak-banyaknya!</p>
+            
+            <div class="games-container">
+                <div class="game-card" data-game="math-race">
+                    <div class="game-badge">Populer</div>
+                    <i class="fas fa-car"></i>
+                    <h4>Balapan Matematika</h4>
+                    <p>Jawab soal matematika untuk membuat mobilmu berlari lebih cepat!</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 3,456 pemain
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="memory-game">
+                    <div class="game-badge">Baru</div>
+                    <i class="fas fa-brain"></i>
+                    <h4>Game Memori Hewan</h4>
+                    <p>Temukan pasangan gambar hewan yang sama untuk melatih daya ingat</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 2,123 pemain
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="word-puzzle">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <h4>Teka-Teki Kata</h4>
+                    <p>Susun huruf menjadi kata yang benar tentang benda-benda sekitar</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 1,890 pemain
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="animal-match">
+                    <i class="fas fa-paw"></i>
+                    <h4>Cocokkan Hewan</h4>
+                    <p>Cocokkan gambar hewan dengan nama dan makanannya</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 2,567 pemain
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="counting-game">
+                    <i class="fas fa-sort-numeric-up"></i>
+                    <h4>Game Berhitung</h4>
+                    <p>Hitung jumlah benda dengan cepat sebelum waktu habis</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 1,234 pemain
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="color-game">
+                    <i class="fas fa-palette"></i>
+                    <h4>Game Warna</h4>
+                    <p>Kenali warna dan cocokkan dengan benda yang tepat</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 1,789 pemain
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="shape-game">
+                    <i class="fas fa-shapes"></i>
+                    <h4>Game Bentuk</h4>
+                    <p>Kenali bentuk geometri dan susun menjadi gambar yang indah</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot active"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 1,456 pemain
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-game="sound-game">
+                    <div class="game-badge">Favorit</div>
+                    <i class="fas fa-music"></i>
+                    <h4>Game Suara Hewan</h4>
+                    <p>Dengarkan suara hewan dan tebak hewan apa itu</p>
+                    <div class="game-stats">
+                        <div class="game-difficulty">
+                            <span class="difficulty-dot active"></span>
+                            <span class="difficulty-dot"></span>
+                            <span class="difficulty-dot"></span>
+                        </div>
+                        <div class="game-players">
+                            <i class="fas fa-users"></i> 2,890 pemain
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Screens -->
+            <div id="mathRaceGame" class="game-screen">
+                <div class="game-header">
+                    <h3>Balapan Matematika</h3>
+                    <div class="game-score">Skor: <span id="mathScore">0</span></div>
+                    <div class="game-timer">Waktu: <span id="mathTimer">60</span>s</div>
+                </div>
+                
+                <div class="math-race-container">
+                    <div class="race-track">
+                        <div class="race-car" id="raceCar"></div>
+                        <div class="race-finish"></div>
+                    </div>
+                    
+                    <div>
+                        <div class="math-problem">
+                            <h4>Jawab Soal Ini!</h4>
+                            <div class="problem-text" id="mathProblem">5 + 3 = ?</div>
+                            <div class="answer-options">
+                                <div class="answer-option" data-answer="7">7</div>
+                                <div class="answer-option" data-answer="8">8</div>
+                                <div class="answer-option" data-answer="9">9</div>
+                                <div class="answer-option" data-answer="10">10</div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-controls">
+                            <button class="game-btn primary" id="startMathRace">
+                                <i class="fas fa-play"></i> Mulai Balapan
+                            </button>
+                            <button class="game-btn secondary" id="backToGames">
+                                <i class="fas fa-arrow-left"></i> Kembali ke Game
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="memoryGame" class="game-screen">
+                <div class="game-header">
+                    <h3>Game Memori Hewan</h3>
+                    <div class="game-score">Pasangan: <span id="memoryMatches">0</span>/8</div>
+                    <div class="game-timer">Langkah: <span id="memoryMoves">0</span></div>
+                </div>
+                
+                <div class="memory-grid" id="memoryGrid">
+                    <!-- Kartu memori akan di-generate oleh JavaScript -->
+                </div>
+                
+                <div class="game-controls">
+                    <button class="game-btn primary" id="startMemoryGame">
+                        <i class="fas fa-redo"></i> Mulai Game Baru
+                    </button>
+                    <button class="game-btn secondary" id="backToGames2">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Game
+                    </button>
+                </div>
+            </div>
+            
+            <div id="wordPuzzleGame" class="game-screen">
+                <div class="game-header">
+                    <h3>Teka-Teki Kata</h3>
+                    <div class="game-score">Kata: <span id="wordCount">0</span>/5</div>
+                    <div class="game-timer">Skor: <span id="wordScore">0</span></div>
+                </div>
+                
+                <div class="puzzle-container">
+                    <div class="word-display" id="wordDisplay">_ _ _ _ _</div>
+                    <div class="answer-slots" id="answerSlots">
+                        <!-- Slot jawaban akan di-generate oleh JavaScript -->
+                    </div>
+                    <div class="letter-bank" id="letterBank">
+                        <!-- Huruf-huruf akan di-generate oleh JavaScript -->
+                    </div>
+                    <div class="hint-container" id="wordHint">
+                        <h5><i class="fas fa-lightbulb"></i> Petunjuk</h5>
+                        <p id="hintText">Ini adalah benda yang bisa terbang di langit</p>
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button class="game-btn primary" id="checkWord">
+                        <i class="fas fa-check"></i> Cek Jawaban
+                    </button>
+                    <button class="game-btn warning" id="nextWord">
+                        <i class="fas fa-forward"></i> Kata Berikutnya
+                    </button>
+                    <button class="game-btn secondary" id="backToGames3">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Game
+                    </button>
+                </div>
+            </div>
+            
+            <div id="animalMatchGame" class="game-screen">
+                <div class="game-header">
+                    <h3>Cocokkan Hewan</h3>
+                    <div class="game-score">Cocokan: <span id="animalMatches">0</span>/6</div>
+                    <div class="game-timer">Skor: <span id="animalScore">0</span></div>
+                </div>
+                
+                <div class="animal-grid" id="animalGrid">
+                    <!-- Kartu hewan akan di-generate oleh JavaScript -->
+                </div>
+                
+                <div class="game-controls">
+                    <button class="game-btn primary" id="startAnimalGame">
+                        <i class="fas fa-redo"></i> Mulai Game Baru
+                    </button>
+                    <button class="game-btn secondary" id="backToGames4">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Game
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stories Section -->
+        <div id="stories" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-book"></i>
+                <h2>Cerita Anak Seru</h2>
+            </div>
+            
+            <p style="margin-bottom: 25px; color: var(--gray); text-align: center; font-size: 1.2rem;">Dengarkan cerita seru sebelum tidur atau saat waktu santai!</p>
+            
+            <div class="games-container">
+                <div class="game-card" data-story="petualangan-angka">
+                    <div class="game-badge">Populer</div>
+                    <i class="fas fa-mountain"></i>
+                    <h4>Petualangan di Gunung Angka</h4>
+                    <p>Kisah Riko yang menjelajahi gunung ajaib untuk belajar berhitung</p>
+                    <div class="game-stats">
+                        <div class="game-players">
+                            <i class="fas fa-headphones"></i> 4,567x didengar
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-story="kerajaan-kata">
+                    <div class="game-badge">Baru</div>
+                    <i class="fas fa-crown"></i>
+                    <h4>Kerajaan Kata-Kata Ajaib</h4>
+                    <p>Petualangan Sari menyelamatkan kerajaan dari kutukan keheningan</p>
+                    <div class="game-stats">
+                        <div class="game-players">
+                            <i class="fas fa-headphones"></i> 3,234x didengar
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-story="hutan-hewan">
+                    <i class="fas fa-tree"></i>
+                    <h4>Misteri Hutan Hewan</h4>
+                    <p>Andi belajar tentang hewan sambil memecahkan misteri di hutan</p>
+                    <div class="game-stats">
+                        <div class="game-players">
+                            <i class="fas fa-headphones"></i> 5,678x didengar
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" data-story="pelangi-warna">
+                    <i class="fas fa-rainbow"></i>
+                    <h4>Petualangan Warna Pelangi</h4>
+                    <p>Kisah Mira mencari warna-warna pelangi yang hilang</p>
+                    <div class="game-stats">
+                        <div class="game-players">
+                            <i class="fas fa-headphones"></i> 2,890x didengar
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="storyContent" class="kid-content" style="display: none;">
+                <h3 id="storyTitle">Petualangan di Gunung Angka</h3>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="display: inline-flex; gap: 15px; margin-bottom: 20px;">
+                        <button class="game-btn primary" id="playStory">
+                            <i class="fas fa-play"></i> Putar Cerita
+                        </button>
+                        <button class="game-btn secondary" id="pauseStory">
+                            <i class="fas fa-pause"></i> Jeda
+                        </button>
+                    </div>
+                </div>
+                <div id="storyText" style="max-height: 300px; overflow-y: auto; padding-right: 10px;">
+                    <!-- Cerita akan dimuat di sini -->
+                </div>
+                <div class="game-controls" style="margin-top: 20px;">
+                    <button class="game-btn secondary" id="backToStories">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Cerita
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Characters Section -->
+        <div id="characters" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-users"></i>
+                <h2>Teman Belajar Seru</h2>
+            </div>
+            
+            <p style="margin-bottom: 25px; color: var(--gray); text-align: center; font-size: 1.2rem;">Pilih teman belajar yang akan menemanimu dalam petualangan!</p>
+            
+            <div class="character-container">
+                <div class="character" data-character="robo">
+                    <div class="character-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="character-name">Robo Pintar</div>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 5px;">Ahli Matematika</div>
+                </div>
+                
+                <div class="character" data-character="kucing">
+                    <div class="character-avatar">
+                        <i class="fas fa-cat"></i>
+                    </div>
+                    <div class="character-name">Kucing Cerdas</div>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 5px">Ahli Bahasa</div>
+                </div>
+                
+                <div class="character" data-character="naga">
+                    <div class="character-avatar">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <div class="character-name">Naga Bijak</div>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 5px">Ahli Sains</div>
+                </div>
+                
+                <div class="character" data-character="kelinci">
+                    <div class="character-avatar">
+                        <i class="fas fa-rabbit"></i>
+                    </div>
+                    <div class="character-name">Kelinci Cepat</div>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 5px">Ahli Game</div>
+                </div>
+                
+                <div class="character" data-character="burung">
+                    <div class="character-avatar">
+                        <i class="fas fa-dove"></i>
+                    </div>
+                    <div class="character-name">Burung Cerita</div>
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-top: 5px">Ahli Dongeng</div>
+                </div>
+            </div>
+            
+            <div id="characterInfo" class="kid-content" style="margin-top: 30px;">
+                <h3 id="selectedCharacterName">Pilih Teman Belajar</h3>
+                <p id="characterDescription">Klik salah satu karakter di atas untuk memilih teman belajar yang akan menemanimu dalam petualangan belajar!</p>
+                <div class="kid-activity">
+                    <p id="characterActivity">Teman belajarmu akan memberimu tips, motivasi, dan membantu saat kesulitan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div id="achievements" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-trophy"></i>
+                <h2>Piala & Bintang</h2>
+            </div>
+            
+            <p style="margin-bottom: 25px; color: var(--gray); text-align: center; font-size: 1.2rem;">Kumpulkan bintang dan piala dengan menyelesaikan petualangan belajar!</p>
+            
+            <div class="badges-container">
+                <div class="badge earned">
+                    <i class="fas fa-star"></i>
+                    <div class="badge-name">Bintang Pertama</div>
+                </div>
+                
+                <div class="badge earned">
+                    <i class="fas fa-gamepad"></i>
+                    <div class="badge-name">Pemain Game</div>
+                </div>
+                
+                <div class="badge earned">
+                    <i class="fas fa-book"></i>
+                    <div class="badge-name">Pembaca Cerdas</div>
+                </div>
+                
+                <div class="badge">
+                    <i class="fas fa-brain"></i>
+                    <div class="badge-name">Jenius Matematika</div>
+                </div>
+                
+                <div class="badge">
+                    <i class="fas fa-crown"></i>
+                    <div class="badge-name">Raja Cerita</div>
+                </div>
+                
+                <div class="badge">
+                    <i class="fas fa-rocket"></i>
+                    <div class="badge-name">Petualang Ulung</div>
+                </div>
+                
+                <div class="badge">
+                    <i class="fas fa-award"></i>
+                    <div class="badge-name">Juara Game</div>
+                </div>
+                
+                <div class="badge">
+                    <i class="fas fa-gem"></i>
+                    <div class="badge-name">Master Belajar</div>
+                </div>
+            </div>
+            
+            <div class="kid-content" style="margin-top: 40px;">
+                <h3>Cara Mendapatkan Bintang:</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: white; padding: 20px; border-radius: 15px; border-left: 5px solid var(--accent-yellow);">
+                        <h4 style="font-family: 'Comic Neue', cursive; margin-bottom: 10px; color: var(--dark);">Mainkan Game</h4>
+                        <p>Dapatkan 1 bintang untuk setiap game yang diselesaikan</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 15px; border-left: 5px solid var(--accent-pink);">
+                        <h4 style="font-family: 'Comic Neue', cursive; margin-bottom: 10px; color: var(--dark);">Baca Cerita</h4>
+                        <p>Dapatkan 2 bintang untuk setiap cerita yang dibaca sampai selesai</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 15px; border-left: 5px solid var(--accent);">
+                        <h4 style="font-family: 'Comic Neue', cursive; margin-bottom: 10px; color: var(--dark);">Selesaikan Materi</h4>
+                        <p>Dapatkan 3 bintang untuk setiap materi yang dikuasai</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 15px; border-left: 5px solid var(--primary);">
+                        <h4 style="font-family: 'Comic Neue', cursive; margin-bottom: 10px; color: var(--dark);">Kumpulkan Piala</h4>
+                        <p>Dapatkan piala khusus untuk pencapaian istimewa</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <div style="display: inline-flex; align-items: center; gap: 15px; background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+                    <div style="font-size: 2.5rem; color: var(--accent-yellow);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: var(--dark);">Total Bintang Kamu</div>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary);" id="totalStars">12</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exit Section -->
+        <div id="exit" class="content-section">
+            <div class="section-header">
+                <i class="fas fa-sign-out-alt"></i>
+                <h2>Sampai Jumpa!</h2>
+            </div>
+            
+            <div class="welcome-content">
+                <div class="welcome-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Terima Kasih Telah Belajar!</h3>
+                <p>Petualangan belajarmu hari ini sudah selesai. Jangan lupa untuk kembali besok dan lanjutkan petualangan serumu! Semua bintang dan pialamu telah disimpan.</p>
+                
+                <div style="margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <button id="returnHome" class="game-btn primary">
+                        <i class="fas fa-home"></i> Kembali ke Beranda
+                    </button>
+                    <button id="saveProgress" class="game-btn secondary">
+                        <i class="fas fa-save"></i> Simpan Progress
+                    </button>
+                </div>
+                
+                <div style="margin-top: 40px; font-style: italic; color: var(--gray);">
+                    <p>"Belajar adalah petualangan yang tak pernah berakhir." - Petualang Cilik</p>
+                    <p style="margin-top: 15px;">"Setiap bintang yang kau kumpulkan adalah langkah menuju masa depan yang cerah."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>Aplikasi Belajar Anak Desa 2026</strong></p>
+            <p>Belajar itu seru seperti bermain! Untuk anak-anak petualang di seluruh desa</p>
+            <p class="copyright">© 2026 - Hak Cipta Dilindungi. Versi Game 4.0</p>
+        </footer>
+    </div>
+
+    <div class="progress-indicator" id="progressIndicator">
+        <div class="progress-circle" id="progressCircle">
+            <span id="progressPercent">45%</span>
+        </div>
+        <div class="progress-text">
+            <div id="progressSection">Petualangan Belajar</div>
+            <div id="progressDetail">Sedang bermain game</div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const navCards = document.querySelectorAll('.nav-card');
+        const contentSections = document.querySelectorAll('.content-section');
+        const materialCards = document.querySelectorAll('.material-kid-card');
+        const gameCards = document.querySelectorAll('.game-card');
+        const gameScreens = document.querySelectorAll('.game-screen');
+        const characterElements = document.querySelectorAll('.character');
+        const returnHomeBtn = document.getElementById('returnHome');
+        const themeToggle = document.getElementById('themeToggle');
+        const progressIndicator = document.getElementById('progressIndicator');
+        const progressCircle = document.getElementById('progressCircle');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressSection = document.getElementById('progressSection');
+        const progressDetail = document.getElementById('progressDetail');
+        const rewardPopup = document.getElementById('rewardPopup');
+        const overlay = document.getElementById('overlay');
+        const closeRewardBtn = document.getElementById('closeReward');
+        const rewardMessage = document.getElementById('rewardMessage');
+        const saveProgressBtn = document.getElementById('saveProgress');
+        const totalStarsElement = document.getElementById('totalStars');
+
+        // Game elements
+        const startMathRaceBtn = document.getElementById('startMathRace');
+        const backToGamesBtns = document.querySelectorAll('[id^="backToGames"]');
+        const mathScoreElement = document.getElementById('mathScore');
+        const mathTimerElement = document.getElementById('mathTimer');
+        const mathProblemElement = document.getElementById('mathProblem');
+        const answerOptions = document.querySelectorAll('.answer-option');
+        const raceCar = document.getElementById('raceCar');
+        const startMemoryGameBtn = document.getElementById('startMemoryGame');
+        const memoryGrid = document.getElementById('memoryGrid');
+        const memoryMatchesElement = document.getElementById('memoryMatches');
+        const memoryMovesElement = document.getElementById('memoryMoves');
+        const startAnimalGameBtn = document.getElementById('startAnimalGame');
+        const animalGrid = document.getElementById('animalGrid');
+        const animalMatchesElement = document.getElementById('animalMatches');
+        const animalScoreElement = document.getElementById('animalScore');
+        const checkWordBtn = document.getElementById('checkWord');
+        const nextWordBtn = document.getElementById('nextWord');
+        const wordDisplay = document.getElementById('wordDisplay');
+        const answerSlots = document.getElementById('answerSlots');
+        const letterBank = document.getElementById('letterBank');
+        const wordCountElement = document.getElementById('wordCount');
+        const wordScoreElement = document.getElementById('wordScore');
+        const hintText = document.getElementById('hintText');
+
+        // State variables
+        let currentSection = 'welcome';
+        let selectedCharacter = null;
+        let totalStars = 12;
+        let gameState = {
+            mathRace: { score: 0, timer: 60, interval: null, position: 0, problems: 0 },
+            memoryGame: { matches: 0, moves: 0, flippedCards: [], matchedPairs: 0 },
+            wordPuzzle: { currentWord: 0, score: 0, words: [] },
+            animalMatch: { matches: 0, score: 0, selectedCards: [] }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgressIndicator('welcome');
+            updateProgressCircle();
+            loadGameData();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            navCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                    updateProgressIndicator(sectionId);
+                });
+            });
+
+            // Material cards
+            materialCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const materialId = this.getAttribute('data-material');
+                    showMaterialContent(materialId);
+                });
+            });
+
+            // Game cards
+            gameCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const gameId = this.getAttribute('data-game');
+                    showGameScreen(gameId);
+                });
+            });
+
+            // Character selection
+            characterElements.forEach(char => {
+                char.addEventListener('click', function() {
+                    const charId = this.getAttribute('data-character');
+                    selectCharacter(charId);
+                });
+            });
+
+            // Math Race game
+            startMathRaceBtn.addEventListener('click', startMathRace);
+            answerOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    checkMathAnswer(this.getAttribute('data-answer'));
+                });
+            });
+
+            // Back to games buttons
+            backToGamesBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    hideAllGameScreens();
+                });
+            });
+
+            // Memory game
+            startMemoryGameBtn.addEventListener('click', setupMemoryGame);
+
+            // Animal match game
+            startAnimalGameBtn.addEventListener('click', setupAnimalGame);
+
+            // Word puzzle game
+            checkWordBtn.addEventListener('click', checkWordAnswer);
+            nextWordBtn.addEventListener('click', nextWordPuzzle);
+
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+
+            // Return home
+            returnHomeBtn.addEventListener('click', function() {
+                showSection('welcome');
+                updateProgressIndicator('welcome');
+            });
+
+            // Save progress
+            saveProgressBtn.addEventListener('click', function() {
+                showReward('Progress belajar telah disimpan!', 'fas fa-save');
+            });
+
+            // Close reward popup
+            closeRewardBtn.addEventListener('click', function() {
+                rewardPopup.classList.remove('show');
+                overlay.classList.remove('show');
+            });
+
+            // Story cards
+            document.querySelectorAll('.game-card[data-story]').forEach(card => {
+                card.addEventListener('click', function() {
+                    const storyId = this.getAttribute('data-story');
+                    showStory(storyId);
+                });
+            });
+
+            // Back to stories
+            document.getElementById('backToStories').addEventListener('click', function() {
+                document.getElementById('storyContent').style.display = 'none';
+            });
+
+            // Play story
+            document.getElementById('playStory').addEventListener('click', function() {
+                // In a real app, this would play audio
+                showReward('Cerita sedang diputar!', 'fas fa-headphones');
+            });
+        }
+
+        // Show section
+        function showSection(sectionId) {
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            currentSection = sectionId;
+            
+            // Hide all game screens when switching sections
+            hideAllGameScreens();
+        }
+
+        // Update progress indicator
+        function updateProgressIndicator(sectionId) {
+            const sectionNames = {
+                'welcome': 'Beranda Petualangan',
+                'material': 'Materi Seru',
+                'games': 'Game Edukasi',
+                'stories': 'Cerita Anak',
+                'characters': 'Teman Belajar',
+                'achievements': 'Piala & Bintang',
+                'exit': 'Sampai Jumpa'
+            };
+            
+            const detailTexts = {
+                'welcome': 'Memulai petualangan',
+                'material': 'Belajar dengan cerita',
+                'games': 'Bermain game seru',
+                'stories': 'Mendengarkan cerita',
+                'characters': 'Memilih teman belajar',
+                'achievements': 'Mengumpulkan bintang',
+                'exit': 'Menyimpan progress'
+            };
+            
+            progressSection.textContent = sectionNames[sectionId] || 'Petualangan Belajar';
+            progressDetail.textContent = detailTexts[sectionId] || 'Belajar sambil bermain';
+            
+            progressIndicator.style.opacity = '1';
+        }
+
+        // Update progress circle
+        function updateProgressCircle() {
+            let progress = 0;
+            
+            switch(currentSection) {
+                case 'welcome': progress = 10; break;
+                case 'material': progress = 30; break;
+                case 'games': progress = 50; break;
+                case 'stories': progress = 70; break;
+                case 'characters': progress = 80; break;
+                case 'achievements': progress = 90; break;
+                case 'exit': progress = 100; break;
+                default: progress = 45;
+            }
+            
+            progressPercent.textContent = `${progress}%`;
+            progressCircle.style.background = `conic-gradient(var(--primary) ${progress}%, var(--gray-light) ${progress}%)`;
+        }
+
+        // Show material content
+        function showMaterialContent(materialId) {
+            const content = document.getElementById('kidMaterialContent');
+            let materialContent = '';
+            
+            if (materialId === 'math-kids') {
+                materialContent = `
+                    <h3>Petualangan di Hutan Angka</h3>
+                    <p>Halo, petualang cilik! Hari ini kita akan menjelajahi hutan angka yang ajaib. Di hutan ini, setiap pohon memiliki buah yang harus kita hitung.</p>
+                    
+                    <div class="kid-example">
+                        <p><strong>Misi 1:</strong> Di pohon pertama ada 3 buah apel. Di pohon kedua ada 2 buah apel. Berapa total apel yang bisa kita kumpulkan?</p>
+                        <p>🍎 + 🍎 = ?</p>
+                        <p><strong>Jawaban:</strong> 3 + 2 = 5 apel</p>
+                    </div>
+                    
+                    <div class="kid-activity">
+                        <p><strong>Ayo Coba!</strong> Hitung berapa banyak hewan di hutan:</p>
+                        <p>🐰 🐰 🐰 + 🐦 🐦 = ? ekor hewan</p>
+                        <button class="game-btn primary" onclick="showReward('Hebat! Kamu bisa berhitung!', 'fas fa-calculator')" style="margin-top: 10px;">
+                            <i class="fas fa-check"></i> Cek Jawaban
+                        </button>
+                    </div>
+                    
+                    <p>Setiap kali kamu berhasil menghitung, pohon angka akan memberikanmu buah pengetahuan yang berkilau!</p>
+                `;
+            } else if (materialId === 'language-kids') {
+                materialContent = `
+                    <h3>Kerajaan Kata-Kata Ajaib</h3>
+                    <p>Selamat datang di kerajaan kata-kata! Di sini, setiap kata memiliki kekuatan magisnya sendiri.</p>
+                    
+                    <div class="kid-example">
+                        <p><strong>Kata Ajaib:</strong> "Terima kasih" adalah kata ajaib yang membuat hati orang lain senang.</p>
+                        <p><strong>Kata Penyemangat:</strong> "Kamu bisa!" adalah kata yang memberikan kekuatan.</p>
+                    </div>
+                    
+                    <div class="kid-activity">
+                        <p><strong>Ayo Membaca!</strong> Baca kalimat berikut dengan suara yang jelas:</p>
+                        <p style="font-size: 1.3rem; color: var(--primary); font-weight: 600;">"Ibu pergi ke pasar membeli sayur."</p>
+                        <button class="game-btn primary" onclick="showReward('Luar biasa! Membaca itu menyenangkan!', 'fas fa-book-reader')" style="margin-top: 10px;">
+                            <i class="fas fa-volume-up"></i> Dengarkan Pengucapan
+                        </button>
+                    </div>
+                    
+                    <p>Latih kata-kata ajaib setiap hari, dan kamu akan menjadi ahli bahasa yang hebat!</p>
+                `;
+            } else if (materialId === 'science-kids') {
+                materialContent = `
+                    <h3>Ekspedisi Dunia Hewan</h3>
+                    <p>Mari kita menjelajahi dunia hewan yang menakjubkan! Setiap hewan memiliki keunikan tersendiri.</p>
+                    
+                    <div class="kid-example">
+                        <p><strong>Fakta Seru:</strong></p>
+                        <ul>
+                            <li>🐘 Gajah adalah hewan darat terbesar</li>
+                            <li>🐆 Cheetah adalah hewan darat tercepat</li>
+                            <li>🐳 Paus biru adalah hewan terbesar di dunia</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="kid-activity">
+                        <p><strong>Ayo Mengenal Hewan!</strong> Cocokkan hewan dengan makanannya:</p>
+                        <p>🐰 makan ... (wortel/ikan)</p>
+                        <p>🐱 makan ... (rumput/ikan)</p>
+                        <button class="game-btn primary" onclick="showReward('Kamu sudah mengenal hewan dengan baik!', 'fas fa-paw')" style="margin-top: 10px;">
+                            <i class="fas fa-check"></i> Lihat Jawaban
+                        </button>
+                    </div>
+                    
+                    <p>Dunia hewan sangat luas. Teruslah belajar dan eksplorasi!</p>
+                `;
+            } else {
+                materialContent = `
+                    <h3>Mewarnai Pelangi</h3>
+                    <p>Mari kita berkreasi dengan warna-warna pelangi! Setiap warna memiliki cerita tersendiri.</p>
+                    
+                    <div class="kid-example">
+                        <p><strong>Warna Pelangi:</strong> Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu</p>
+                        <p>Ingat dengan singkatan: MEJIKUHIBINIU</p>
+                    </div>
+                    
+                    <div class="kid-activity">
+                        <p><strong>Ayo Mewarnai!</strong> Gambarlah bunga dengan warna favoritmu:</p>
+                        <div style="display: flex; gap: 10px; margin: 15px 0;">
+                            <div style="width: 30px; height: 30px; background: red; border-radius: 50%; cursor: pointer;" onclick="colorActivity('red')"></div>
+                            <div style="width: 30px; height: 30px; background: blue; border-radius: 50%; cursor: pointer;" onclick="colorActivity('blue')"></div>
+                            <div style="width: 30px; height: 30px; background: yellow; border-radius: 50%; cursor: pointer;" onclick="colorActivity('yellow')"></div>
+                            <div style="width: 30px; height: 30px; background: green; border-radius: 50%; cursor: pointer;" onclick="colorActivity('green')"></div>
+                        </div>
+                    </div>
+                    
+                    <p>Kreativitas tidak ada batasnya. Teruslah berimajinasi dan berkreasi!</p>
+                `;
+            }
+            
+            content.innerHTML = materialContent;
+            
+            // Update progress
+            totalStars += 1;
+            totalStarsElement.textContent = totalStars;
+            showReward('Kamu mendapatkan 1 bintang untuk belajar!', 'fas fa-star');
+        }
+
+        // Color activity function
+        function colorActivity(color) {
+            const colors = {
+                red: 'Merah seperti api yang bersemangat!',
+                blue: 'Biru seperti langit yang luas!',
+                yellow: 'Kuning seperti matahari yang cerah!',
+                green: 'Hijau seperti daun yang segar!'
+            };
+            showReward(`Warna ${color} dipilih! ${colors[color]}`, 'fas fa-palette');
+        }
+
+        // Show game screen
+        function showGameScreen(gameId) {
+            hideAllGameScreens();
+            
+            switch(gameId) {
+                case 'math-race':
+                    document.getElementById('mathRaceGame').classList.add('active');
+                    updateProgressDetail('Bermain Balapan Matematika');
+                    break;
+                case 'memory-game':
+                    document.getElementById('memoryGame').classList.add('active');
+                    setupMemoryGame();
+                    updateProgressDetail('Bermain Game Memori');
+                    break;
+                case 'word-puzzle':
+                    document.getElementById('wordPuzzleGame').classList.add('active');
+                    setupWordPuzzle();
+                    updateProgressDetail('Bermain Teka-Teki Kata');
+                    break;
+                case 'animal-match':
+                    document.getElementById('animalMatchGame').classList.add('active');
+                    setupAnimalGame();
+                    updateProgressDetail('Bermain Cocokkan Hewan');
+                    break;
+                default:
+                    showReward(`Game ${gameId} akan segera hadir!`, 'fas fa-gamepad');
+                    return;
+            }
+            
+            progressDetail.textContent = 'Bermain game seru';
+        }
+
+        // Hide all game screens
+        function hideAllGameScreens() {
+            gameScreens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+        }
+
+        // Update progress detail
+        function updateProgressDetail(detail) {
+            progressDetail.textContent = detail;
+        }
+
+        // Start Math Race game
+        function startMathRace() {
+            gameState.mathRace.score = 0;
+            gameState.mathRace.timer = 60;
+            gameState.mathRace.position = 0;
+            gameState.mathRace.problems = 0;
+            
+            mathScoreElement.textContent = '0';
+            mathTimerElement.textContent = '60';
+            raceCar.style.left = '20px';
+            
+            // Start timer
+            if (gameState.mathRace.interval) {
+                clearInterval(gameState.mathRace.interval);
+            }
+            
+            gameState.mathRace.interval = setInterval(() => {
+                gameState.mathRace.timer--;
+                mathTimerElement.textContent = gameState.mathRace.timer;
+                
+                if (gameState.mathRace.timer <= 0) {
+                    clearInterval(gameState.mathRace.interval);
+                    showReward(`Waktu habis! Skor akhir: ${gameState.mathRace.score}`, 'fas fa-flag-checkered');
+                }
+            }, 1000);
+            
+            // Generate first problem
+            generateMathProblem();
+        }
+
+        // Generate math problem
+        function generateMathProblem() {
+            const operations = ['+', '-', '×'];
+            const op = operations[Math.floor(Math.random() * operations.length)];
+            let num1, num2, answer;
+            
+            switch(op) {
+                case '+':
+                    num1 = Math.floor(Math.random() * 10) + 1;
+                    num2 = Math.floor(Math.random() * 10) + 1;
+                    answer = num1 + num2;
+                    break;
+                case '-':
+                    num1 = Math.floor(Math.random() * 10) + 5;
+                    num2 = Math.floor(Math.random() * 5) + 1;
+                    answer = num1 - num2;
+                    break;
+                case '×':
+                    num1 = Math.floor(Math.random() * 5) + 1;
+                    num2 = Math.floor(Math.random() * 5) + 1;
+                    answer = num1 * num2;
+                    break;
+            }
+            
+            mathProblemElement.textContent = `${num1} ${op} ${num2} = ?`;
+            mathProblemElement.dataset.answer = answer;
+            
+            // Generate answer options
+            const answers = [answer];
+            while (answers.length < 4) {
+                const wrongAnswer = answer + Math.floor(Math.random() * 5) - 2;
+                if (wrongAnswer !== answer && wrongAnswer > 0 && !answers.includes(wrongAnswer)) {
+                    answers.push(wrongAnswer);
+                }
+            }
+            
+            // Shuffle answers
+            answers.sort(() => Math.random() - 0.5);
+            
+            // Update answer options
+            answerOptions.forEach((option, index) => {
+                option.textContent = answers[index];
+                option.setAttribute('data-answer', answers[index]);
+                option.classList.remove('correct', 'wrong');
+            });
+            
+            gameState.mathRace.problems++;
+        }
+
+        // Check math answer
+        function checkMathAnswer(selectedAnswer) {
+            const correctAnswer = mathProblemElement.dataset.answer;
+            const answerElements = document.querySelectorAll('.answer-option');
+            
+            answerElements.forEach(option => {
+                option.classList.remove('correct', 'wrong');
+                if (option.getAttribute('data-answer') === correctAnswer) {
+                    option.classList.add('correct');
+                }
+                if (option.getAttribute('data-answer') === selectedAnswer && selectedAnswer !== correctAnswer) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            if (selectedAnswer === correctAnswer) {
+                gameState.mathRace.score += 10;
+                gameState.mathRace.position += 20;
+                mathScoreElement.textContent = gameState.mathRace.score;
+                
+                // Move car
+                const maxPosition = document.querySelector('.race-track').offsetWidth - 100;
+                const newPosition = Math.min(gameState.mathRace.position, maxPosition);
+                raceCar.style.left = `${newPosition}px`;
+                
+                // Check if finished
+                if (newPosition >= maxPosition) {
+                    clearInterval(gameState.mathRace.interval);
+                    totalStars += 2;
+                    totalStarsElement.textContent = totalStars;
+                    showReward(`Finish! Kamu menang dengan skor ${gameState.mathRace.score}! +2 bintang`, 'fas fa-trophy');
+                } else {
+                    setTimeout(() => {
+                        generateMathProblem();
+                        answerElements.forEach(option => {
+                            option.classList.remove('correct', 'wrong');
+                        });
+                    }, 1000);
+                }
+            } else {
+                gameState.mathRace.score = Math.max(0, gameState.mathRace.score - 5);
+                mathScoreElement.textContent = gameState.mathRace.score;
+                
+                setTimeout(() => {
+                    generateMathProblem();
+                    answerElements.forEach(option => {
+                        option.classList.remove('correct', 'wrong');
+                    });
+                }, 1500);
+            }
+        }
+
+        // Setup Memory Game
+        function setupMemoryGame() {
+            memoryGrid.innerHTML = '';
+            gameState.memoryGame.matches = 0;
+            gameState.memoryGame.moves = 0;
+            gameState.memoryGame.flippedCards = [];
+            gameState.memoryGame.matchedPairs = 0;
+            
+            memoryMatchesElement.textContent = '0/8';
+            memoryMovesElement.textContent = '0';
+            
+            const animals = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼'];
+            const cards = [...animals, ...animals]; // Duplicate for pairs
+            cards.sort(() => Math.random() - 0.5);
+            
+            cards.forEach((animal, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.animal = animal;
+                
+                const front = document.createElement('div');
+                front.className = 'memory-card-front';
+                front.innerHTML = '<i class="fas fa-question"></i>';
+                
+                const back = document.createElement('div');
+                back.className = 'memory-card-back';
+                back.textContent = animal;
+                
+                card.appendChild(front);
+                card.appendChild(back);
+                
+                card.addEventListener('click', () => flipMemoryCard(card));
+                memoryGrid.appendChild(card);
+            });
+        }
+
+        // Flip memory card
+        function flipMemoryCard(card) {
+            if (card.classList.contains('flipped') || card.classList.contains('matched') || 
+                gameState.memoryGame.flippedCards.length >= 2) {
+                return;
+            }
+            
+            card.classList.add('flipped');
+            gameState.memoryGame.flippedCards.push(card);
+            gameState.memoryGame.moves++;
+            memoryMovesElement.textContent = gameState.memoryGame.moves;
+            
+            if (gameState.memoryGame.flippedCards.length === 2) {
+                const [card1, card2] = gameState.memoryGame.flippedCards;
+                
+                if (card1.dataset.animal === card2.dataset.animal) {
+                    // Match found
+                    setTimeout(() => {
+                        card1.classList.add('matched');
+                        card2.classList.add('matched');
+                        gameState.memoryGame.matchedPairs++;
+                        gameState.memoryGame.matches++;
+                        memoryMatchesElement.textContent = `${gameState.memoryGame.matches}/8`;
+                        
+                        // Check if game is complete
+                        if (gameState.memoryGame.matchedPairs === 8) {
+                            totalStars += 3;
+                            totalStarsElement.textContent = totalStars;
+                            showReward(`Selamat! Kamu menemukan semua pasangan dalam ${gameState.memoryGame.moves} langkah! +3 bintang`, 'fas fa-brain');
+                        }
+                        
+                        gameState.memoryGame.flippedCards = [];
+                    }, 500);
+                } else {
+                    // No match
+                    setTimeout(() => {
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        gameState.memoryGame.flippedCards = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        // Setup Animal Game
+        function setupAnimalGame() {
+            animalGrid.innerHTML = '';
+            gameState.animalMatch.matches = 0;
+            gameState.animalMatch.score = 0;
+            gameState.animalMatch.selectedCards = [];
+            
+            animalMatchesElement.textContent = '0/6';
+            animalScoreElement.textContent = '0';
+            
+            const animals = [
+                { emoji: '🐶', name: 'Anjing', food: '🐾 Tulang' },
+                { emoji: '🐱', name: 'Kucing', food: '🐟 Ikan' },
+                { emoji: '🐰', name: 'Kelinci', food: '🥕 Wortel' },
+                { emoji: '🐻', name: 'Beruang', food: '🍯 Madu' },
+                { emoji: '🐵', name: 'Monyet', food: '🍌 Pisang' },
+                { emoji: '🦒', name: 'Jerapah', food: '🌿 Daun' }
+            ];
+            
+            // Create cards for animals and their food
+            animals.forEach((animal, index) => {
+                // Animal card
+                const animalCard = document.createElement('div');
+                animalCard.className = 'animal-card';
+                animalCard.dataset.type = 'animal';
+                animalCard.dataset.animal = animal.name;
+                animalCard.innerHTML = `
+                    <i class="fas fa-paw"></i>
+                    <div class="animal-name">${animal.emoji} ${animal.name}</div>
+                `;
+                animalCard.addEventListener('click', () => selectAnimalCard(animalCard));
+                animalGrid.appendChild(animalCard);
+                
+                // Food card
+                const foodCard = document.createElement('div');
+                foodCard.className = 'animal-card';
+                foodCard.dataset.type = 'food';
+                foodCard.dataset.animal = animal.name;
+                foodCard.innerHTML = `
+                    <i class="fas fa-utensils"></i>
+                    <div class="animal-name">${animal.food}</div>
+                `;
+                foodCard.addEventListener('click', () => selectAnimalCard(foodCard));
+                animalGrid.appendChild(foodCard);
+            });
+            
+            // Shuffle cards
+            const cards = Array.from(animalGrid.children);
+            cards.sort(() => Math.random() - 0.5);
+            animalGrid.innerHTML = '';
+            cards.forEach(card => animalGrid.appendChild(card));
+        }
+
+        // Select animal card
+        function selectAnimalCard(card) {
+            if (card.classList.contains('matched') || gameState.animalMatch.selectedCards.length >= 2) {
+                return;
+            }
+            
+            card.classList.add('selected');
+            gameState.animalMatch.selectedCards.push(card);
+            
+            if (gameState.animalMatch.selectedCards.length === 2) {
+                const [card1, card2] = gameState.animalMatch.selectedCards;
+                
+                if (card1.dataset.animal === card2.dataset.animal && 
+                    card1.dataset.type !== card2.dataset.type) {
+                    // Match found
+                    setTimeout(() => {
+                        card1.classList.remove('selected');
+                        card2.classList.remove('selected');
+                        card1.classList.add('matched');
+                        card2.classList.add('matched');
+                        
+                        gameState.animalMatch.matches++;
+                        gameState.animalMatch.score += 20;
+                        animalMatchesElement.textContent = `${gameState.animalMatch.matches}/6`;
+                        animalScoreElement.textContent = gameState.animalMatch.score;
+                        
+                        // Check if game is complete
+                        if (gameState.animalMatch.matches === 6) {
+                            totalStars += 2;
+                            totalStarsElement.textContent = totalStars;
+                            showReward(`Hebat! Kamu mencocokkan semua hewan dengan makanannya! Skor: ${gameState.animalMatch.score} +2 bintang`, 'fas fa-paw');
+                        }
+                        
+                        gameState.animalMatch.selectedCards = [];
+                    }, 500);
+                } else {
+                    // No match
+                    setTimeout(() => {
+                        card1.classList.remove('selected');
+                        card2.classList.remove('selected');
+                        gameState.animalMatch.selectedCards = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        // Setup Word Puzzle
+        function setupWordPuzzle() {
+            gameState.wordPuzzle.words = [
+                { word: 'BUKU', hint: 'Tempat membaca cerita' },
+                { word: 'MEJA', hint: 'Tempat menulis dan belajar' },
+                { word: 'PENA', hint: 'Alat untuk menulis' },
+                { word: 'RUMAH', hint: 'Tempat tinggal kita' },
+                { word: 'SEKOLAH', hint: 'Tempat belajar bersama' }
+            ];
+            
+            gameState.wordPuzzle.currentWord = 0;
+            gameState.wordPuzzle.score = 0;
+            
+            wordCountElement.textContent = '0/5';
+            wordScoreElement.textContent = '0';
+            
+            loadWordPuzzle();
+        }
+
+        // Load word puzzle
+        function loadWordPuzzle() {
+            const current = gameState.wordPuzzle.words[gameState.wordPuzzle.currentWord];
+            wordDisplay.textContent = '_ '.repeat(current.word.length).trim();
+            hintText.textContent = current.hint;
+            
+            // Clear previous
+            answerSlots.innerHTML = '';
+            letterBank.innerHTML = '';
+            
+            // Create answer slots
+            for (let i = 0; i < current.word.length; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'answer-slot';
+                slot.dataset.index = i;
+                answerSlots.appendChild(slot);
+            }
+            
+            // Create letter tiles (shuffled)
+            const letters = current.word.split('');
+            letters.sort(() => Math.random() - 0.5);
+            
+            letters.forEach((letter, index) => {
+                const tile = document.createElement('div');
+                tile.className = 'letter-tile';
+                tile.textContent = letter;
+                tile.dataset.letter = letter;
+                tile.addEventListener('click', () => useLetterTile(tile));
+                letterBank.appendChild(tile);
+            });
+        }
+
+        // Use letter tile
+        function useLetterTile(tile) {
+            if (tile.classList.contains('used')) return;
+            
+            // Find first empty slot
+            const emptySlot = document.querySelector('.answer-slot:not(.filled)');
+            if (emptySlot) {
+                emptySlot.textContent = tile.dataset.letter;
+                emptySlot.classList.add('filled');
+                emptySlot.dataset.letter = tile.dataset.letter;
+                tile.classList.add('used');
+            }
+        }
+
+        // Check word answer
+        function checkWordAnswer() {
+            const slots = document.querySelectorAll('.answer-slot');
+            const guessedWord = Array.from(slots).map(slot => slot.dataset.letter || '').join('');
+            const currentWord = gameState.wordPuzzle.words[gameState.wordPuzzle.currentWord].word;
+            
+            if (guessedWord === currentWord) {
+                gameState.wordPuzzle.score += 50;
+                wordScoreElement.textContent = gameState.wordPuzzle.score;
+                showReward('Benar! Kamu pintar! +10 poin', 'fas fa-check-circle');
+                
+                setTimeout(() => {
+                    gameState.wordPuzzle.currentWord++;
+                    wordCountElement.textContent = `${gameState.wordPuzzle.currentWord}/5`;
+                    
+                    if (gameState.wordPuzzle.currentWord >= gameState.wordPuzzle.words.length) {
+                        totalStars += 3;
+                        totalStarsElement.textContent = totalStars;
+                        showReward(`Selesai! Kamu menyelesaikan semua teka-teki! Skor total: ${gameState.wordPuzzle.score} +3 bintang`, 'fas fa-puzzle-piece');
+                    } else {
+                        loadWordPuzzle();
+                    }
+                }, 1500);
+            } else {
+                showReward('Coba lagi! Periksa huruf-hurufnya', 'fas fa-redo');
+            }
+        }
+
+        // Next word puzzle
+        function nextWordPuzzle() {
+            gameState.wordPuzzle.currentWord++;
+            if (gameState.wordPuzzle.currentWord >= gameState.wordPuzzle.words.length) {
+                gameState.wordPuzzle.currentWord = 0;
+            }
+            wordCountElement.textContent = `${gameState.wordPuzzle.currentWord + 1}/5`;
+            loadWordPuzzle();
+        }
+
+        // Select character
+        function selectCharacter(charId) {
+            selectedCharacter = charId;
+            const characterInfo = document.getElementById('characterInfo');
+            const characterName = document.getElementById('selectedCharacterName');
+            const characterDesc = document.getElementById('characterDescription');
+            const characterActivity = document.getElementById('characterActivity');
+            
+            const characters = {
+                'robo': {
+                    name: 'Robo Pintar',
+                    desc: 'Robo Pintar adalah teman belajar yang ahli matematika. Dia akan membantumu menghitung dengan cepat dan tepat!',
+                    activity: 'Robo akan memberimu tantangan matematika seru setiap hari!'
+                },
+                'kucing': {
+                    name: 'Kucing Cerdas',
+                    desc: 'Kucing Cerdas sangat suka membaca dan bercerita. Dia akan membacakan cerita menarik sambil mengajarimu bahasa!',
+                    activity: 'Kucing Cerdas akan membacakan cerita baru setiap minggu!'
+                },
+                'naga': {
+                    name: 'Naga Bijak',
+                    desc: 'Naga Bijak sudah hidup ratusan tahun dan tahu banyak tentang sains dan alam. Dia akan membawamu berpetualang ke dunia ilmu pengetahuan!',
+                    activity: 'Naga Bijak akan menunjukkan keajaiban sains melalui eksperimen seru!'
+                },
+                'kelinci': {
+                    name: 'Kelinci Cepat',
+                    desc: 'Kelinci Cepat sangat lincah dan suka bermain game. Dia akan menemanimu bermain game edukasi yang seru!',
+                    activity: 'Kelinci Cepat akan menantangmu bermain game dengan level yang lebih tinggi!'
+                },
+                'burung': {
+                    name: 'Burung Cerita',
+                    desc: 'Burung Cerita terbang ke berbagai negeri dan membawa banyak dongeng. Dia akan menceritakan kisah-kisah dari seluruh dunia!',
+                    activity: 'Burung Cerita akan membawakan cerita dari negeri yang berbeda setiap hari!'
+                }
+            };
+            
+            const char = characters[charId] || characters.robo;
+            characterName.textContent = char.name;
+            characterDesc.textContent = char.desc;
+            characterActivity.textContent = char.activity;
+            
+            // Update progress
+            totalStars += 1;
+            totalStarsElement.textContent = totalStars;
+            showReward(`Kamu memilih ${char.name} sebagai teman belajar! +1 bintang`, 'fas fa-user-friends');
+        }
+
+        // Show story
+        function showStory(storyId) {
+            const storyContent = document.getElementById('storyContent');
+            const storyTitle = document.getElementById('storyTitle');
+            const storyText = document.getElementById('storyText');
+            
+            storyContent.style.display = 'block';
+            
+            const stories = {
+                'petualangan-angka': {
+                    title: 'Petualangan di Gunung Angka',
+                    content: `Pada suatu hari, ada seorang anak bernama Riko yang sangat takut dengan angka. Setiap kali melihat soal matematika, Riko selalu ingin lari.<br><br>
+                    Suatu pagi, ketika Riko sedang berjalan di hutan, dia melihat sebuah gunung yang aneh. Gunung itu berwarna-warni dan ada angka-angka yang berkilauan di sisinya. Riko penasaran dan mendekat.<br><br>
+                    Tiba-tiba, dari balik pohon muncul seekor kelinci berbicara! "Halo, Riko! Aku adalah Kelinci Angka. Maukah kau membantuku menyelamatkan Gunung Angka?"<br><br>
+                    Riko terkejut tetapi penasaran. "Apa yang terjadi?" tanyanya.<br><br>
+                    "Raja Hitung yang jahat telah mencuri semua angka dari gunung ini. Sekarang gunung ini mulai runtuh!" kelinci itu menjelaskan.<br><br>
+                    Riko melihat ke arah gunung dan benar, angka-angka di sisi gunung mulai menghilang satu per satu. "Tapi aku tidak pandai matematika," protes Riko.<br><br>
+                    "Tidak apa-apa! Aku akan membantumu. Mari kita mulai dengan yang mudah," kata Kelinci Angka sambil melompat ke batu pertama yang bertuliskan "1+1".<br><br>
+                    Riko berpikir sejenak. "Dua?"<br><br>
+                    "Benar!" seru Kelinci Angka. Batu itu bersinar terang dan angka "2" muncul di sisi gunung.<br><br>
+                    Demikianlah petualangan Riko dimulai. Setiap soal yang dijawab dengan benar akan mengembalikan satu angka ke gunung. Semakin tinggi mereka mendaki, semakin sulit soal matematikanya.<br><br>
+                    Setelah berjam-jam berpetualang, akhirnya mereka sampai di puncak gunung. Di sana, Raja Hitung sedang tertawa terbahak-bahak sambil memegang angka terakhir.<br><br>
+                    "Berikan angka terakhir itu!" teriak Riko dengan berani.<br><br>
+                    "Hanya jika kau bisa menjawab soal terakhirku!" tantang Raja Hitung. "Berapa hasil dari 15 + 27 - 8?"<br><br>
+                    Riko berpikir keras. Dia mengingat semua yang dipelajarinya selama pendakian. "15 + 27 adalah 42, lalu dikurangi 8 menjadi... 34!"<br><br>
+                    Raja Hitung terkejut. "Bagus sekali! Kau memang pantas mendapatkan angka ini." Dia memberikan angka terakhir dan menghilang dalam asap.<br><br>
+                    Gunung Angka bersinar terang dengan semua angka yang telah kembali. Riko tersenyum bahagia. Dia menyadari bahwa matematika tidak seseram yang dia bayangkan. Malahan, matematika bisa menjadi petualangan yang menyenangkan!<br><br>
+                    Sejak hari itu, Riko tidak pernah takut lagi dengan matematika. Dan setiap kali melihat gunung di kejauhan, dia selalu tersenyum, mengingat petualangannya yang luar biasa di Gunung Angka.`
+                },
+                'kerajaan-kata': {
+                    title: 'Kerajaan Kata-Kata Ajaib',
+                    content: `Di sebuah kerajaan jauh di balik awan, hiduplah Putri Sari yang sangat mencintai kata-kata. Setiap hari, dia membaca buku-buku di perpustakaan istana.<br><br>
+                    Suatu pagi, sesuatu yang aneh terjadi. Semua kata di kerajaan mulai menghilang! Buku-buku menjadi kosong, surat-surat tidak terbaca, dan bahkan orang-orang mulai kesulitan berbicara.<br><br>
+                    "Ini pasti ulah Penyihir Diam!" teriak Putri Sari. Penyihir Diam terkenal tidak suka kebisingan dan ingin semua orang diam selamanya.<br><br>
+                    Putri Sari memutuskan untuk menyelamatkan kerajaannya. Dengan membawa buku kosong dan pena ajaib pemberian neneknya, dia pergi ke Hutan Huruf.<br><br>
+                    Di hutan itu, setiap pohon memiliki huruf-huruf yang bergantung seperti buah. Namun, banyak huruf yang sudah hilang, dicuri oleh Penyihir Diam.<br><br>
+                    Putri Sari menemukan bahwa untuk mendapatkan huruf kembali, dia harus menyelesaikan teka-teki kata. Pohon pertama bertanya, "Aku adalah kata yang berarti 'tempat tidur untuk raja'. Siapa aku?"<br><br>
+                    Putri Sari berpikir sejenak. "Ran... ranjang!"<br><br>
+                    Benar! Huruf R, A, N, J, A, N, G jatuh dari pohon dan masuk ke buku Putri Sari. Buku itu mulai bersinar.<br><br>
+                    Demikianlah perjalanan Putri Sari berlanjut. Setiap teka-teki yang dipecahkan akan mengembalikan kata-kata ke kerajaan. Semakin dalam dia masuk ke hutan, semakin sulit teka-tekinya.<br><br>
+                    Akhirnya, Putri Sari sampai di kediaman Penyihir Diam. Penyihir itu sedang duduk di atas takhta yang terbuat dari buku-buku kosong.<br><br>
+                    "Kembalikan semua kata ke kerajaanku!" tantang Putri Sari.<br><br>
+                    "Hanya jika kau bisa menjawab tantangan terakhirku," kata Penyihir Diam. "Buatlah kalimat yang paling indah dengan kata-kata yang tersisa."<br><br>
+                    Putri Sari membuka bukunya. Huruf-huruf yang dia kumpulkan berkilauan. Dia mengambil pena ajaib dan menulis: "Cinta dan kebijaksanaan akan selalu mengalahkan keheningan."<br><br>
+                    Kalimat itu bersinar begitu terang hingga membutakan Penyihir Diam. Dalam sekejap, penyihir itu menghilang dan semua kata kembali ke kerajaan.<br><br>
+                    Orang-orang bisa berbicara lagi, buku-buku terisi kata-kata, dan kerajaan kembali ceria. Putri Sari diangkat sebagai pahlawan dan dia berjanji akan selalu menjaga kekuatan kata-kata.<br><br>
+                    Dan sampai sekarang, jika kamu mendengarkan dengan seksama di malam yang tenang, kamu bisa mendengar gemerisik daun di Hutan Huruf yang berbisik, "Kata-kata adalah kekuatan, gunakanlah dengan bijak."`
+                }
+            };
+            
+            const story = stories[storyId] || stories['petualangan-angka'];
+            storyTitle.textContent = story.title;
+            storyText.innerHTML = story.content;
+            
+            // Update progress
+            totalStars += 2;
+            totalStarsElement.textContent = totalStars;
+        }
+
+        // Show reward popup
+        function showReward(message, iconClass) {
+            rewardMessage.textContent = message;
+            
+            // Update icon if provided
+            if (iconClass) {
+                const icon = rewardPopup.querySelector('i');
+                icon.className = iconClass;
+            }
+            
+            rewardPopup.classList.add('show');
+            overlay.classList.add('show');
+            
+            // Auto close after 3 seconds
+            setTimeout(() => {
+                if (rewardPopup.classList.contains('show')) {
+                    rewardPopup.classList.remove('show');
+                    overlay.classList.remove('show');
+                }
+            }, 3000);
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            const body = document.body;
+            const icon = themeToggle.querySelector('i');
+            
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = 'white';
+                themeToggle.style.color = 'var(--primary)';
+            } else {
+                body.classList.add('dark-mode');
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = 'var(--dark)';
+                themeToggle.style.color = 'white';
+            }
+        }
+
+        // Load game data
+        function loadGameData() {
+            // In a real app, this would load from localStorage
+            console.log('Game data loaded');
+        }
+
+        // Add dark mode styles
+        const style = document.createElement('style');
+        style.textContent = `
+            body.dark-mode {
+                background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+                color: #e2e8f0;
+            }
+            
+            body.dark-mode .header {
+                background: linear-gradient(135deg, #3730a3 0%, #6b21a8 100%);
+            }
+            
+            body.dark-mode .nav-card,
+            body.dark-mode .content-section,
+            body.dark-mode .material-kid-card,
+            body.dark-mode .game-card,
+            body.dark-mode .character-avatar,
+            body.dark-mode .game-content,
+            body.dark-mode .math-problem,
+            body.dark-mode .puzzle-container,
+            body.dark-mode .kid-content,
+            body.dark-mode .kid-example,
+            body.dark-mode .kid-activity,
+            body.dark-mode .badge {
+                background: #1e293b;
+                color: #e2e8f0;
+                border-color: #334155;
+            }
+            
+            body.dark-mode .nav-card h3,
+            body.dark-mode .nav-card p,
+            body.dark-mode .section-header h2,
+            body.dark-mode .material-kid-card h4,
+            body.dark-mode .material-kid-card p,
+            body.dark-mode .game-card h4,
+            body.dark-mode .game-card p,
+            body.dark-mode .kid-content h3,
+            body.dark-mode .kid-content p {
+                color: #e2e8f0;
+            }
+            
+            body.dark-mode .footer {
+                color: #94a3b8;
+                border-color: #334155;
+            }
+            
+            body.dark-mode .theme-toggle {
+                background: #1e293b;
+                color: #e2e8f0;
+                border-color: #475569;
+            }
+            
+            body.dark-mode .progress-indicator {
+                background: #1e293b;
+                color: #94a3b8;
+                border-color: #475569;
+            }
+            
+            body.dark-mode .progress-circle::before {
+                background: #1e293b;
+            }
+            
+            body.dark-mode .race-track {
+                background: linear-gradient(to bottom, #166534, #14532d);
+            }
+            
+            body.dark-mode .memory-card-front {
+                background: linear-gradient(135deg, #3730a3 0%, #6b21a8 100%);
+            }
+            
+            body.dark-mode .memory-card-back {
+                background: #1e293b;
+                border-color: #475569;
+            }
+            
+            body.dark-mode .answer-slot {
+                border-color: #475569;
+                background: #0f172a;
+            }
+            
+            body.dark-mode .answer-slot.filled {
+                border-color: #3b82f6;
+                background: #1e40af;
+            }
+            
+            body.dark-mode .letter-tile {
+                background: linear-gradient(135deg, #3730a3 0%, #6b21a8 100%);
+            }
+            
+            body.dark-mode .animal-card {
+                background: #1e293b;
+                border-color: #475569;
+            }
+            
+            body.dark-mode .animal-card.selected {
+                background: #2d1b3d;
+                border-color: #a855f7;
+            }
+            
+            body.dark-mode .animal-card.matched {
+                background: #14532d;
+                border-color: #22c55e;
+            }
+            
+            body.dark-mode .reward-popup {
+                background: #1e293b;
+                border-color: #f59e0b;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
